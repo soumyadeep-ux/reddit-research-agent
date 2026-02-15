@@ -1,0 +1,31 @@
+{
+  "name": "reddit-research-agent",
+  "version": "1.0.0",
+  "description": "A lightweight MCP (Model Context Protocol) server that wraps Reddit's API for researching resume/career subreddits. Designed for human-in-the-loop community engagement.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soumyadeep-ux/reddit-research-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/soumyadeep-ux/reddit-research-agent/issues"
+  },
+  "homepage": "https://github.com/soumyadeep-ux/reddit-research-agent#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "typescript": "^5.9.3"
+  }
+}
