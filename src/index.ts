@@ -223,6 +223,78 @@ server.registerTool(
   }
 );
 
+// --- Tool: submit_comment ---
+server.registerTool(
+  "submit_comment",
+  {
+    title: "Submit Comment",
+    description: "Post a comment on a Reddit thread. IMPORTANT: Only use after human approval of the comment text.",
+    inputSchema: {
+      parent_id: z.string().describe("Fullname of parent post (t3_xxx) or comment (t1_xxx) to reply to"),
+      text: z.string().describe("Comment text in Markdown format"),
+    },
+  },
+  async ({ parent_id, text }) => {
+    const data = await reddit.submitComment(parent_id, text);
+    if (data.json?.errors?.length > 0) {
+      return {
+        content: [{ type: "text" as const, text: `Error: ${JSON.stringify(data.json.errors)}` }],
+        isError: true,
+      };
+    }
+    const comment = data.json?.data?.things?.[0]?.data;
+    return {
+      content: [
+        {
+          type: "text" as const,
+          text: JSON.stringify({
+            success: true,
+            comment_id: comment?.name,
+            body: comment?.body,
+          }, null, 2),
+        },
+      ],
+    };
+  }
+);
+
+// --- Tool: submit_post ---
+server.registerTool(
+  "submit_post",
+  {
+    title: "Submit Post",
+    description: "Create a new Reddit post. IMPORTANT: Only use after human approval of the post content.",
+    inputSchema: {
+      subreddit: z.string().describe("Subreddit name (without r/)"),
+      title: z.string().describe("Post title"),
+      text: z.string().optional().describe("Post body in Markdown (for self/text posts)"),
+      url: z.string().optional().describe("URL (for link posts, mutually exclusive with text)"),
+    },
+  },
+  async ({ subreddit, title, text, url }) => {
+    const data = await reddit.submitPost(subreddit, title, { text, url });
+    if (data.json?.errors?.length > 0) {
+      return {
+        content: [{ type: "text" as const, text: `Error: ${JSON.stringify(data.json.errors)}` }],
+        isError: true,
+      };
+    }
+    const post = data.json?.data;
+    return {
+      content: [
+        {
+          type: "text" as const,
+          text: JSON.stringify({
+            success: true,
+            post_id: post?.name,
+            url: post?.url,
+          }, null, 2),
+        },
+      ],
+    };
+  }
+);
+
 // --- Start server ---
 async function main() {
   const transport = new StdioServerTransport();
