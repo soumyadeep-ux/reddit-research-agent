@@ -1,25 +1,24 @@
 # Reddit Research Agent
 
-A lightweight MCP (Model Context Protocol) server that wraps Reddit's API for researching resume/career subreddits. Designed for human-in-the-loop community engagement.
+A read-only MCP (Model Context Protocol) server that wraps Reddit's API for monitoring resume/career subreddits. Used for product research — understanding what pain points job seekers face when building resumes.
 
 ## Purpose
 
-This tool helps research career and resume-related subreddits to:
+This tool helps monitor career and resume-related subreddits to understand user needs:
 
 - **Discover** trending topics, common questions, and pain points job seekers face
-- **Monitor** relevant discussions across multiple subreddits
-- **Draft** helpful, human-reviewed responses for community engagement
-- **Track** engagement opportunities with approval workflows
+- **Monitor** relevant discussions across resume/career subreddits
+- **Analyze** recurring themes to inform product development
+
+This is a **read-only research tool**. It does not post, comment, or interact with Reddit content in any way.
 
 ## How It Works
 
 ```
-Claude Code Skill (orchestrator)
-  → Reddit MCP Server (this repo — wraps Reddit API)
-  → Supabase (stores findings, drafts, engagement status)
+Claude Code (orchestrator)
+  → Reddit MCP Server (this repo — read-only Reddit API wrapper)
+  → Supabase (stores research findings for analysis)
 ```
-
-All Reddit interactions are **human-reviewed before posting**. The agent researches and drafts; you approve.
 
 ## Target Subreddits
 
@@ -27,25 +26,25 @@ All Reddit interactions are **human-reviewed before posting**. The agent researc
 - r/jobs, r/careerguidance — Job search discussions
 - r/cscareerquestions — Tech career advice
 - r/recruitinghell — ATS frustrations and job search pain points
-- Additional subreddits discovered dynamically based on relevance
 
-## MCP Tools
+## MCP Tools (All Read-Only)
 
 | Tool | Description |
 |------|-------------|
 | `search_subreddits` | Discover relevant subreddits by topic |
 | `search_posts` | Search posts with filters (sort, time range, subreddit) |
+| `get_hot_posts` | Get trending posts from a subreddit |
+| `get_new_posts` | Get latest posts from a subreddit |
 | `get_post_details` | Get a post with its comments |
-| `get_top_posts` | Get top/hot/new posts from a subreddit |
-| `submit_comment` | Post a human-approved comment |
-| `submit_post` | Create a new post (requires approval) |
+| `get_subreddit_info` | Get subreddit rules, description, subscriber count |
+| `get_user_history` | Get a user's recent activity |
 
 ## Tech Stack
 
 - **Runtime:** Node.js / TypeScript
 - **Protocol:** MCP (Model Context Protocol) via `@modelcontextprotocol/sdk`
-- **API:** Reddit API (script-type OAuth, personal use)
-- **Storage:** Supabase (for research findings and draft management)
+- **API:** Reddit Data API (OAuth2, read-only scopes)
+- **Storage:** Supabase (for research findings)
 
 ## Setup
 
@@ -87,11 +86,12 @@ Add to your Claude Code MCP settings:
 
 ## Reddit API Compliance
 
-- **App type:** Script (personal use only)
-- **Rate limits:** Respects Reddit's 100 requests/minute limit
+- **Read-only access:** No posting, commenting, or voting — only search and browse
+- **Rate limits:** Respects Reddit's 100 requests/minute OAuth limit with built-in throttling
 - **User-Agent:** Follows Reddit API guidelines (`platform:app_id:version (by /u/username)`)
-- **No scraping:** Uses official API endpoints only
-- **Human-in-the-loop:** All outbound content is reviewed before posting
+- **Official API only:** No scraping, no workarounds
+- **Low volume:** Estimated ~50-100 requests/day for periodic research scans
+- **No data redistribution:** Research findings stored privately, not shared or sold
 
 ## License
 

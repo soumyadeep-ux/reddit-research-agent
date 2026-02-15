@@ -166,35 +166,4 @@ export class RedditClient {
     return this.request(`/user/${username}/${type}?${params}`);
   }
 
-  // --- Write endpoints ---
-
-  async submitComment(parentId: string, text: string) {
-    return this.request("/api/comment", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        thing_id: parentId,
-        text,
-        api_type: "json",
-      }),
-    });
-  }
-
-  async submitPost(subreddit: string, title: string, options: { text?: string; url?: string } = {}) {
-    const body: Record<string, string> = {
-      sr: subreddit,
-      kind: options.url ? "link" : "self",
-      title,
-      api_type: "json",
-      resubmit: "false",
-    };
-    if (options.text) body.text = options.text;
-    if (options.url) body.url = options.url;
-
-    return this.request("/api/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(body),
-    });
-  }
 }
